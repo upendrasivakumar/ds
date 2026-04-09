@@ -1,0 +1,22 @@
+import mysql.connector
+
+# print(mysql.connector)
+# after connection, need to create connect Obj
+dbC = mysql.connector.connect( #dbc object
+host="localhost",
+user="root",
+database="wallmart",
+password="root@123"
+)
+
+tableCreationQuery="""
+create table if not exists employ
+    id int primary key ,
+    name varchar(50) not null,
+    age int,
+    email varchar(50) not null unique,
+    salary decimal(10,2) not null 
+)
+"""
+
+print("db connected successfully....")
